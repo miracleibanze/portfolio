@@ -1,3 +1,4 @@
+import { inspect } from "node:util";
 import mongoose from "mongoose";
 
 type MongooseCache = {
@@ -21,6 +22,28 @@ const connectionErrorCodes = new Set([
   "ETIMEDOUT",
   "ESERVFAIL",
 ]);
+
+/**
+ * Log the underlying server-side error without returning implementation details
+ * to the client. MongoDB URIs are redacted in case a driver error includes one.
+ */
+export function logDatabaseError(error: unknown, context: string): void {
+  let details = inspect(error, {
+    colors: false,
+    depth: 6,
+    maxArrayLength: 30,
+    maxStringLength: 4000,
+  });
+
+  const uri = process.env.MONGODB_URI;
+  if (uri) details = details.split(uri).join("[REDACTED_MONGODB_URI]");
+  details = details.replace(
+    /mongodb(?:\+srv)?:\/\/[^\s"'`]+/gi,
+    "[REDACTED_MONGODB_URI]",
+  );
+
+  console.error(`[portfolio] MongoDB error while ${context}:\n${details}`);
+}
 
 export function isDatabaseUnavailableError(error: unknown): boolean {
   const pending = [error];

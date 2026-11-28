@@ -5,7 +5,10 @@ import {
   savePortfolioData,
   type PortfolioData,
 } from "@/lib/contact";
-import { isDatabaseUnavailableError } from "@/lib/mongodb";
+import {
+  isDatabaseUnavailableError,
+  logDatabaseError,
+} from "@/lib/mongodb";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -43,12 +46,13 @@ export async function PUT(request: Request) {
     return Response.json({ portfolio: validPortfolio });
   } catch (error) {
     if (isDatabaseUnavailableError(error)) {
+      logDatabaseError(error, "saving portfolio data");
       return Response.json(
         { error: "MongoDB is unavailable. Your changes were not saved." },
         { status: 503 },
       );
     }
-    console.error("Failed to save portfolio data.");
+    console.error("Failed to save portfolio data.", error);
     return Response.json(
       { error: "Unable to save portfolio changes right now." },
       { status: 500 },

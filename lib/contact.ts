@@ -3,6 +3,7 @@ import { initialPortfolio } from "@/lib/constants";
 import {
   connectToDatabase,
   isDatabaseUnavailableError,
+  logDatabaseError,
 } from "@/lib/mongodb";
 import { ContactMessageModel } from "@/models/ContactMessage";
 import { PortfolioModel } from "@/models/Portfolio";
@@ -137,7 +138,8 @@ export function getInitialPortfolio(): PortfolioData {
 
 let fallbackWarningLogged = false;
 
-function logFallbackOnce() {
+function logFallbackOnce(error: unknown, context: string) {
+  logDatabaseError(error, context);
   if (fallbackWarningLogged) return;
   fallbackWarningLogged = true;
   console.warn(
@@ -186,7 +188,7 @@ export async function getPortfolioData(): Promise<PortfolioData> {
     return await getOrCreatePortfolio();
   } catch (error) {
     if (!isDatabaseUnavailableError(error)) throw error;
-    logFallbackOnce();
+    logFallbackOnce(error, "loading public portfolio data");
     return getInitialPortfolio();
   }
 }
@@ -214,7 +216,7 @@ export async function getAdminData(): Promise<AdminData> {
     return { portfolio, messages, storageAvailable: true };
   } catch (error) {
     if (!isDatabaseUnavailableError(error)) throw error;
-    logFallbackOnce();
+    logFallbackOnce(error, "loading admin data");
     return {
       portfolio: getInitialPortfolio(),
       messages: [],

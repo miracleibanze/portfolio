@@ -1,5 +1,8 @@
 import { saveContactMessage } from "@/lib/contact";
-import { isDatabaseUnavailableError } from "@/lib/mongodb";
+import {
+  isDatabaseUnavailableError,
+  logDatabaseError,
+} from "@/lib/mongodb";
 
 export const runtime = "nodejs";
 
@@ -44,6 +47,7 @@ export async function POST(request: Request) {
     );
   } catch (error) {
     if (isDatabaseUnavailableError(error)) {
+      logDatabaseError(error, "saving a contact submission");
       return Response.json(
         {
           error:
@@ -52,7 +56,7 @@ export async function POST(request: Request) {
         { status: 503 },
       );
     }
-    console.error("Failed to save contact submission.");
+    console.error("Failed to save contact submission.", error);
     return Response.json(
       { error: "Unable to send your message right now. Please try again later." },
       { status: 500 },

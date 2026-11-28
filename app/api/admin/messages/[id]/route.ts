@@ -1,6 +1,9 @@
 import { hasAdminSession } from "@/lib/admin-auth";
 import { updateContactMessage } from "@/lib/contact";
-import { isDatabaseUnavailableError } from "@/lib/mongodb";
+import {
+  isDatabaseUnavailableError,
+  logDatabaseError,
+} from "@/lib/mongodb";
 
 export const runtime = "nodejs";
 
@@ -31,12 +34,13 @@ export async function PATCH(request: Request, context: RouteContext) {
     return Response.json({ updated: true });
   } catch (error) {
     if (isDatabaseUnavailableError(error)) {
+      logDatabaseError(error, "updating a contact message");
       return Response.json(
         { error: "MongoDB is unavailable. The message was not updated." },
         { status: 503 },
       );
     }
-    console.error("Failed to update contact message.");
+    console.error("Failed to update contact message.", error);
     return Response.json(
       { error: "Unable to update the message right now." },
       { status: 500 },
@@ -56,12 +60,13 @@ export async function DELETE(_request: Request, context: RouteContext) {
     return Response.json({ deleted: true });
   } catch (error) {
     if (isDatabaseUnavailableError(error)) {
+      logDatabaseError(error, "deleting a contact message");
       return Response.json(
         { error: "MongoDB is unavailable. The message was not deleted." },
         { status: 503 },
       );
     }
-    console.error("Failed to delete contact message.");
+    console.error("Failed to delete contact message.", error);
     return Response.json(
       { error: "Unable to delete the message right now." },
       { status: 500 },
