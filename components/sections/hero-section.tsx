@@ -41,7 +41,7 @@ export function HeroSection() {
       aria-labelledby="hero-title"
       className="relative overflow-hidden pb-12 pt-26 lg:pt-32"
     >
-      <div className="absolute inset-x-0 top-0 -z-10 h-[34rem] bg-[radial-gradient(circle_at_top_left,rgba(212,175,55,0.18),transparent_38%),radial-gradient(circle_at_top_right,rgba(11,28,44,0.06),transparent_42%)]" />
+      {/* <div className="absolute inset-x-0 top-0 -z-10 h-[34rem] bg-[radial-gradient(circle_at_top_left,rgba(212,175,55,0.18),transparent_38%),radial-gradient(circle_at_top_right,rgba(11,28,44,0.06),transparent_42%)]" /> */}
       <div className="mx-auto grid max-w-7xl px-6 md:px-12 lg:grid-cols-2 lg:items-center lg:px-20">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
@@ -50,6 +50,14 @@ export function HeroSection() {
           className="flex w-full max-w-2xl flex-col items-start gap-5 text-left"
         >
           <div className="w-full space-y-5 py-0 mt-8 lg:mt-4">
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ ...revealTransition, delay: 0.14 }}
+              className="text-sm font-semibold uppercase tracking-[0.34em] text-darkPrimary sm:text-base"
+            >
+              Full-Stack Developer
+            </motion.p>
             <motion.h1
               id="hero-title"
               initial={{ opacity: 0, y: 18 }}
@@ -57,14 +65,12 @@ export function HeroSection() {
               transition={{ ...revealTransition, delay: 0.1 }}
               className="px-0 text-balance font-semibold leading-[0.95] tracking-tight text-darkPrimary"
             >
-              <span className="block ml-2">Hi, I'm</span>
-              <span className="mt-3 block font-display text-[clamp(2.5rem,10vw,6rem)]">
-                <span className="hero-glass-text inline-block">
-                  IBANZE
-                </span>{" "}
-                <span className="text-secondary [-webkit-text-stroke:0]">
-                  Miracle
-                </span>
+
+              <span className="inline-block text-[clamp(2.5rem,10vw,6rem)] font pb-3 leading-[0] mt-3">
+                Hi, I'm
+              </span>
+              <span className="hero-glass-text inline-block block text-[clamp(3rem,7vw,6rem)]">
+                IBANZE <span className="text-secondary [-webkit-text-stroke:0]">Miracle</span>
               </span>
             </motion.h1>
             <motion.p
@@ -94,15 +100,12 @@ export function HeroSection() {
             transition={{ ...revealTransition, delay: 0.24 }}
             className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row"
           >
-            <ButtonLink href="#projects" variant="primary" >
+            <ButtonLink href="#projects" variant="primary">
               View Projects
               <ArrowRight className="size-4" />
             </ButtonLink>
 
-            <ButtonLink
-              href="/IBANZE_Miracle_Resume.pdf"
-              download
-            >
+            <ButtonLink href="/IBANZE_Miracle_Resume.pdf" download>
               Download CV
               <Download className="size-4" />
             </ButtonLink>
