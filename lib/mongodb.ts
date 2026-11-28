@@ -23,11 +23,8 @@ const connectionErrorCodes = new Set([
   "ESERVFAIL",
 ]);
 
-/**
- * Log the underlying server-side error without returning implementation details
- * to the client. MongoDB URIs are redacted in case a driver error includes one.
- */
-export function logDatabaseError(error: unknown, context: string): void {
+/** Log server-side database details while ensuring credentials are never written. */
+function logMongoError(error: unknown): void {
   let details = inspect(error, {
     colors: false,
     depth: 6,
@@ -42,7 +39,7 @@ export function logDatabaseError(error: unknown, context: string): void {
     "[REDACTED_MONGODB_URI]",
   );
 
-  console.error(`[portfolio] MongoDB error while ${context}:\n${details}`);
+  console.error(`[portfolio] MongoDB connection failed:\n${details}`);
 }
 
 export function isDatabaseUnavailableError(error: unknown): boolean {
@@ -109,6 +106,9 @@ export async function connectToDatabase() {
 
   const uri = process.env.MONGODB_URI;
   if (!uri) {
+    console.error(
+      "[portfolio] MongoDB connection failed: MONGODB_URI is not configured in this deployment.",
+    );
     throw new DatabaseUnavailableError("MONGODB_URI is not configured.");
   }
 
@@ -130,6 +130,7 @@ export async function connectToDatabase() {
         return connection;
       })
       .catch((error: unknown) => {
+        logMongoError(error);
         cache.promise = null;
         cache.connection = null;
         cache.retryAfter = Date.now() + 30000;
