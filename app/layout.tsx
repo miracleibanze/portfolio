@@ -17,20 +17,21 @@ const sora = Sora({
 
 export const metadata: Metadata = {
   title: {
-    default: "Miracle Ibanze | Full-Stack Developer",
+    default: "Miracle Ibanze | Web Developer",
     template: "%s | Miracle Ibanze",
   },
   description:
-    "Premium portfolio for Miracle Ibanze, a full-stack developer building elegant, scalable digital products with precision and performance.",
+    "Premium portfolio for Miracle Ibanze, a Web developer building elegant, scalable digital products with precision and performance.",
   keywords: [
     "Miracle Ibanze",
-    "Full-Stack Developer",
+    "Web Developer",
+    "Web app Developer",
     "Next.js Portfolio",
     "TypeScript",
     "Frontend Developer",
   ],
   openGraph: {
-    title: "Miracle Ibanze | Full-Stack Developer",
+    title: "Miracle Ibanze | Web Developer",
     description:
       "Elegant, high-performance portfolio showcasing clean engineering, refined UI, and modern product execution.",
     siteName: "Miracle Portfolio",

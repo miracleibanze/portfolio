@@ -17,7 +17,7 @@ const sizeClasses = {
 
 const variantClasses = {
   primary:
-    "button-gradient-primary border border-white/70 text-white shadow-[0_18px_40px_-20px_rgba(9,59,224,0.65)] hover:brightness-110 focus-visible:ring-primary/30",
+    "button-gradient-primary border border-white/90 text-white shadow-[0_18px_40px_-20px_rgba(9,59,224,0.65)] hover:brightness-110 focus-visible:ring-primary/30",
   secondary:
     "button-gradient-secondary border border-white text-darkPrimary shadow-[0_18px_40px_-24px_rgba(239,186,11,0.75)] hover:brightness-105 focus-visible:ring-secondary/30",
   none:
