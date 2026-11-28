@@ -1,9 +1,4 @@
-import {
-  ChevronRight,
-  Mail,
-  MapPin,
-  Phone,
-} from "lucide-react";
+import { ChevronRight, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import {
   Github as GithubIcon,
@@ -30,18 +25,17 @@ export function Footer({
   ];
 
   return (
-    <footer className="border-0 border-t-2 border-t-secondary">
+    <footer className="border-0 border-t-2 border-t-secondary glass-panel">
       <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-6 py-10 md:flex-row md:gap-0 md:px-12 lg:px-20">
         <Reveal className="max-w-sm">
           <h3 className="text-3xl font-bold mb-4">
-            {profile.name}<span className="text-secondary">.</span>
+            {profile.name}
+            <span className="text-secondary">.</span>
           </h3>
-          <p className="text-darkPrimary/70">
-            {profile.footerBlurb}
-          </p>
+          <p className="text-darkPrimary/70">{profile.footerBlurb}</p>
         </Reveal>
         <Reveal delay={0.06}>
-          <nav className="text-sm font-medium text-[#6B7280] dark:text-[#bfc9d1]">
+          <nav className="text-sm font-medium text-darkPrimary/70 ">
             <h3 className="text-lg font-bold">Quick Links</h3>
             <ul>
               {links.map((item) => (
@@ -60,7 +54,7 @@ export function Footer({
         </Reveal>
 
         <Reveal delay={0.12}>
-          <nav className="text-sm font-medium text-[#6B7280] dark:text-[#bfc9d1]">
+          <nav className="text-sm font-medium text-darkPrimary/70 ">
             <h3 className="text-lg font-bold">Let&apos;s Connect</h3>
             <ul>
               {contacts.map((contact) => (
@@ -68,9 +62,7 @@ export function Footer({
                   <a
                     href={contact.href}
                     target={
-                      contact.href.startsWith("https://")
-                        ? "_blank"
-                        : undefined
+                      contact.href.startsWith("https://") ? "_blank" : undefined
                     }
                     rel={
                       contact.href.startsWith("https://")
@@ -106,7 +98,7 @@ export function Footer({
           </nav>
         </Reveal>
       </div>
-      <div className="border-t border-surface py-4 text-center text-xs text-[#6B7280] dark:text-[#bfc9d1]">
+      <div className="border-t border-surface py-4 text-center text-xs text-darkPrimary/70 ">
         &copy; {new Date().getFullYear()} {profile.name}. All rights reserved.
       </div>
     </footer>
