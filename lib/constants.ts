@@ -21,36 +21,6 @@ export const initialPortfolio: PortfolioData = {
 
   projects: [
     {
-      id: "immovies",
-      title: "IMMovies",
-      description:
-        "IMMovies is a sleek front-end app showcasing movie ideas with responsive design and fast interactions.",
-      imageUrl: IMMoviesProject.src,
-      projectUrl: "https://immovies.vercel.app/",
-      repositoryUrl: "https://github.com/miracleibanze/IMMovies",
-      technologies: ["React.js", "JavaScript", "Tailwind CSS", "Vite"],
-    },
-    {
-      id: "mukingi-secondary-school",
-      title: "Mukingi Secondary School",
-      description:
-        "E-S Mukingi is a responsive school website presenting news, events, and resources for students and staff.",
-      imageUrl: MukingiSSProject.src,
-      projectUrl: "https://e-s-mukingi.vercel.app/",
-      repositoryUrl: "https://github.com/miracleibanze/E.S.Mukingi",
-      technologies: ["React.js", "JavaScript", "Tailwind CSS", "Vite"],
-    },
-    {
-      id: "brainwave",
-      title: "BrainWave App",
-      description:
-        "BrainWave is a minimalist front-end app focused on calm productivity through simple design and smooth performance.",
-      imageUrl: brainwaveProject.src,
-      projectUrl: "https://imbrainwave.vercel.app/",
-      repositoryUrl: "https://github.com/miracleibanze/Brainwave",
-      technologies: ["React.js", "JavaScript", "Tailwind CSS", "Vite"],
-    },
-    {
       id: "imboni-learn",
       title: "IMBONI Learn",
       description:
@@ -92,6 +62,36 @@ export const initialPortfolio: PortfolioData = {
       projectUrl: "https://Duhuze.netlify.app/",
       repositoryUrl: "https://github.com/miracleibanze2/Duhuze",
       technologies: ["React.js", "Tailwind CSS", "JavaScript", "Netlify"],
+    },
+    {
+      id: "immovies",
+      title: "IMMovies",
+      description:
+        "IMMovies is a sleek front-end app showcasing movie ideas with responsive design and fast interactions.",
+      imageUrl: IMMoviesProject.src,
+      projectUrl: "https://immovies.vercel.app/",
+      repositoryUrl: "https://github.com/miracleibanze/IMMovies",
+      technologies: ["React.js", "JavaScript", "Tailwind CSS", "Vite"],
+    },
+    {
+      id: "mukingi-secondary-school",
+      title: "Mukingi Secondary School",
+      description:
+        "E-S Mukingi is a responsive school website presenting news, events, and resources for students and staff.",
+      imageUrl: MukingiSSProject.src,
+      projectUrl: "https://e-s-mukingi.vercel.app/",
+      repositoryUrl: "https://github.com/miracleibanze/E.S.Mukingi",
+      technologies: ["React.js", "JavaScript", "Tailwind CSS", "Vite"],
+    },
+    {
+      id: "brainwave",
+      title: "BrainWave App",
+      description:
+        "BrainWave is a minimalist front-end app focused on calm productivity through simple design and smooth performance.",
+      imageUrl: brainwaveProject.src,
+      projectUrl: "https://imbrainwave.vercel.app/",
+      repositoryUrl: "https://github.com/miracleibanze/Brainwave",
+      technologies: ["React.js", "JavaScript", "Tailwind CSS", "Vite"],
     },
   ],
 
