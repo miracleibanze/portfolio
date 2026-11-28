@@ -24,7 +24,7 @@ const connectionErrorCodes = new Set([
 ]);
 
 /** Log server-side database details while ensuring credentials are never written. */
-function logMongoError(error: unknown): void {
+export function logDatabaseError(error: unknown, context: string): void {
   let details = inspect(error, {
     colors: false,
     depth: 6,
@@ -39,7 +39,7 @@ function logMongoError(error: unknown): void {
     "[REDACTED_MONGODB_URI]",
   );
 
-  console.error(`[portfolio] MongoDB connection failed:\n${details}`);
+  console.error(`[portfolio] MongoDB error while ${context}:\n${details}`);
 }
 
 export function isDatabaseUnavailableError(error: unknown): boolean {
@@ -130,7 +130,7 @@ export async function connectToDatabase() {
         return connection;
       })
       .catch((error: unknown) => {
-        logMongoError(error);
+        logDatabaseError(error, "connecting to MongoDB");
         cache.promise = null;
         cache.connection = null;
         cache.retryAfter = Date.now() + 30000;
