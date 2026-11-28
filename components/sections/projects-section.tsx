@@ -1,108 +1,88 @@
-// "use client"
+import Image from "next/image";
+import type { PortfolioProject } from "@/lib/contact";
+import { Reveal } from "@/components/ui/reveal";
 
-// import { useState } from "react";
+type ProjectsSectionProps = {
+  projects: PortfolioProject[];
+};
 
-//   const truncateText = (text, maxLength = 110) =>
-//     text.length > maxLength ? text.slice(0, maxLength) + "..." : text;
-
-//   return (
-//     <div className="border-primary dark-bg fade-in flex min-w-[18rem] max-w-[18rem] flex-col overflow-hidden rounded-lg shadow-lg transition-transform duration-300 hover:scale-105">
-//         <img
-//           src={project.image.img}
-//           alt={project.name}
-//           className="h-full w-full"
-//         />
-//       <div className="flex h-full w-full flex-col justify-between p-4">
-//         <div className="group">
-//           <h3 className="text-2xl font-semibold transition-colors duration-200 group-hover:text-green-500">
-//             {project.name}
-//           </h3>
-//           {/* Project Description */}
-//           <p
-//             className="mt-2 text-justify"
-//             onClick={() => navigate(`/project/details/${project.index}`)}
-//           >
-//             {truncateText(project.description)}&nbsp;
-//             <span className="light cursor-pointer rounded-md p-1">more</span>
-//           </p>
-//           {/* Technologies used */}
-//           <div className="mt-4 flex flex-wrap gap-2">
-//             {project.technologies.map((tech, index) => (
-//               <span
-//                 key={index}
-//                 className="rounded-full bg-gray-200/30 px-2 py-1 text-sm"
-//               >
-//                 {tech}
-//               </span>
-//             ))}
-//           </div>
-//         </div>
-//         <div className="mt-4 flex justify-between">
-//           <a href={project.url}  target="_blank" rel="noopener noreferrer">
-//             <button className="text-reverse bg-primary button rounded-md px-4 py-1">
-//               Visit
-//             </button>
-//           </a>
-//           <button
-//             className="border-primary text-primary light hover:text-reverse hover:bg-primary button rounded-md px-4 py-1"
-//             onClick={() => navigate(`/project/details/${project.index}`)}
-//           >
-//             Details
-//           </button>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// };
-
-// const Projects = () => {
-//   const [preview, setPreview] = useState(null);
-
-//   const [projectPart, setProjectPart] = useState(0);
-
-//   return (
-//     <div
-//       id="projects"
-//       className="relative mb-[12rem] flex h-full min-w-full max-w-full flex-col gap-4"
-//     >
-//       {preview && (
-//         <div className="fixed inset-0 z-[1000] bg-black">
-//           <div
-//             className="body-1 w-full p-2 px-6 text-end text-white"
-//             onClick={() => setPreview(null)}
-//           >
-//             Close
-//           </div>
-//           <ZoomableComponent image={preview} />
-//         </div>
-//       )}
-//       <h1 className="h1 mb-6 text-center font-semibold">Featured Work</h1>
-//       <h5 className="h5 grid grid-cols-2">
-//         <span
-//           className={`${projectPart === 0 && "border-b-4 border-blue-500 bg-zinc-500/30"} w-full cursor-pointer p-2 text-center leading-tight`}
-//           onClick={() => setProjectPart(0)}
-//         >
-//           Full-Stack Projects 💻
-//         </span>
-//         <span
-//           className={`${projectPart === 1 && "border-b-4 border-blue-500 bg-zinc-500/30"} w-full cursor-pointer p-2 text-center leading-tight`}
-//           onClick={() => setProjectPart(1)}
-//         >
-//           Frontend Projects 💻
-//         </span>
-//       </h5>
-//       <div className="scroll-design flex w-full max-w-full gap-6 overflow-x-scroll py-4 text-start">
-//         {projectPart === 1 &&
-//           frontendProjects.map((item) => (
-//             <ProjectCard project={item} key={item.name} />
-//           ))}
-//         {projectPart === 0 &&
-//           fullStackProjects.map((item) => (
-//             <ProjectCard project={item} key={item.name} />
-//           ))}
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default Projects;
+export function ProjectsSection({ projects }: ProjectsSectionProps) {
+  return (
+    <section
+      id="projects"
+      aria-labelledby="projects-title"
+      className="mx-auto max-w-7xl px-6 py-16 md:px-12 lg:px-20"
+    >
+      <Reveal className="mb-12 text-center">
+        <h2 id="projects-title" className="text-3xl font-bold md:text-4xl">
+          Featured Projects
+        </h2>
+        <hr className="mx-auto mt-3 h-1 w-16 rounded-full border-0 bg-secondary" />
+      </Reveal>
+      {projects.length === 0 ? (
+        <p className="text-center text-darkPrimary/70">
+          Projects will be added here soon.
+        </p>
+      ) : (
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project, index) => (
+            <Reveal key={project.id} delay={(index % 3) * 0.06}>
+              <article className="glass-panel group h-full overflow-hidden rounded-2xl transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-secondary/40 hover:shadow-lg">
+                {project.imageUrl && (
+                  <Image
+                    src={project.imageUrl}
+                    alt=""
+                    width={900}
+                    height={560}
+                    unoptimized
+                    className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                )}
+                <div className="flex h-full flex-col p-6">
+                  <h3 className="text-xl font-semibold text-darkPrimary">
+                    {project.title}
+                  </h3>
+                  <p className="mt-3 flex-1 leading-7 text-darkPrimary/70">
+                    {project.description}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {project.technologies.map((technology) => (
+                      <span
+                        key={technology}
+                        className="rounded-full border border-secondary/50 px-3 py-1 text-sm"
+                      >
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="mt-6 flex gap-4">
+                    {project.projectUrl && (
+                      <a
+                        href={project.projectUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-blue-700 underline"
+                      >
+                        Live project
+                      </a>
+                    )}
+                    {project.repositoryUrl && (
+                      <a
+                        href={project.repositoryUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-blue-700 underline"
+                      >
+                        Source code
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}

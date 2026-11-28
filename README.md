@@ -16,6 +16,49 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Portfolio admin and contact messages
+
+Copy `.env.example` to `.env.local`, then configure these server-only settings:
+
+```env
+ADMIN_PASSWORD=your-strong-admin-password
+ADMIN_SESSION_SECRET=your-random-secret-at-least-32-characters
+MONGODB_URI=mongodb://127.0.0.1:27017
+MONGODB_DB=portfolio
+```
+
+Generate a session secret with
+`node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`.
+Use your MongoDB Atlas connection string for `MONGODB_URI` when using Atlas.
+The admin dashboard at `/admin` lets you edit profile details, projects, skills,
+strengths, and contact links. The public contact form submits to `/api/contact`;
+submissions appear in the dashboard inbox.
+
+`lib/constants.ts` provides the initial portfolio content. On first database
+access, it seeds a MongoDB `portfolio` document from these constants; later
+reads and admin edits use MongoDB. Portfolio data is modeled in
+`models/Portfolio.ts`, and incoming messages are stored separately through
+`models/ContactMessage.ts`. The MongoDB connection is reused between requests.
+If MongoDB cannot be reached, public portfolio pages and the portfolio API
+serve the built-in constants instead. Admin mode becomes read-only, and contact
+submissions are not reported as saved while storage is unavailable.
+
+## Design and glass effects
+
+The public portfolio applies relevant principles from Apple's public
+[Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/):
+clear information hierarchy, legible contrast, consistent spacing, 44px
+interactive targets, safe-area-aware layout, visible keyboard focus, and
+respect for reduced-motion, reduced-transparency, and high-contrast settings.
+This adapts those principles to the portfolio rather than copying iOS screens
+or assets.
+
+Glass panels use a translucent tint, backdrop blur, a fine highlight, and a
+solid high-contrast fallback. The portrait and navigation use
+[`liquid-glass-react`](https://www.npmjs.com/package/liquid-glass-react) (MIT)
+for liquid refraction. Its displacement effect is partially supported in
+Safari and Firefox; keep the effect modest for mobile performance.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

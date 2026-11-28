@@ -9,7 +9,7 @@ import {
   MukingiSSProjectSmall,
   DuhuzeProject,
   DuhuzeProjectSmall,
-  IMBONILearn
+  IMBONILearn,
 } from "@/public";
 
 // Navigation links
@@ -29,7 +29,7 @@ export const frontendProjects = [
     status: "Completed",
     image: {
       img: IMMoviesProject,
-      imgPlaceHolder: IMMoviesProjectSmall
+      imgPlaceHolder: IMMoviesProjectSmall,
     },
     url: "https://immovies.vercel.app/",
     additionalLinks: [
@@ -116,46 +116,46 @@ export const frontendProjects = [
 ];
 export const fullStackProjects = [
   {
-  index: 4,
-  title: "IMBONI Learn",
-  description:
-    "IMBONI Learn is an online learning platform designed to help students discover and master new skills effectively.",
-  detailedDescription:
-    "IMBONI Learn is a modern e-learning platform built to deliver an interactive study experience. The platform features organized lessons, quizzes, assignments, and user dashboards that display progress and performance. Developed with Next.js for a fast and scalable front-end, the project integrates clean UI components, state management, and dynamic routing. It is crafted to provide a smooth, responsive, and distraction-free learning environment for students across various study disciplines.",
-  challengesFaced:
-    "Designing the right structure for courses, chapters, and content so users can easily navigate lessons. Implementing smooth page transitions, fast data fetching, and an intuitive dashboard that works well on all device sizes.",
-  skillsDeveloped:
-    "Enhanced my experience with Next.js, React hooks, UI/UX organization, routing, and structuring complex front-end applications. Learned better component abstraction and improved my approach to designing modern educational interfaces.",
-  technologies: [
-    "Next.js",
-    "React.js",
-    "Tailwind CSS",
-    "Typescript",
-    "Vercel"
-  ],
-  status: "Completed",
-  image: {
-    img: IMBONILearn,
-    imgPlaceHolder: IMBONILearn,
-  },
-  url: "https://imboni-learn.vercel.app/",
-  additionalLinks: [
-    {
-      label: "GitHub Repo",
-      url: "https://github.com/miracleibanze/IMBONI-Learn",
+    index: 4,
+    title: "IMBONI Learn",
+    description:
+      "IMBONI Learn is an online learning platform designed to help students discover and master new skills effectively.",
+    detailedDescription:
+      "IMBONI Learn is a modern e-learning platform built to deliver an interactive study experience. The platform features organized lessons, quizzes, assignments, and user dashboards that display progress and performance. Developed with Next.js for a fast and scalable front-end, the project integrates clean UI components, state management, and dynamic routing. It is crafted to provide a smooth, responsive, and distraction-free learning environment for students across various study disciplines.",
+    challengesFaced:
+      "Designing the right structure for courses, chapters, and content so users can easily navigate lessons. Implementing smooth page transitions, fast data fetching, and an intuitive dashboard that works well on all device sizes.",
+    skillsDeveloped:
+      "Enhanced my experience with Next.js, React hooks, UI/UX organization, routing, and structuring complex front-end applications. Learned better component abstraction and improved my approach to designing modern educational interfaces.",
+    technologies: [
+      "Next.js",
+      "React.js",
+      "Tailwind CSS",
+      "Typescript",
+      "Vercel",
+    ],
+    status: "Completed",
+    image: {
+      img: IMBONILearn,
+      imgPlaceHolder: IMBONILearn,
     },
-  ],
-  projectHighlights: [
-    "Clean and responsive e-learning UI",
-    "Organized course, chapter, and lesson structure",
-    "Dynamic pages with fast routing and smooth UX",
-    "Student-focused dashboard with progress indicators"
-  ],
-  duration: "1 month, 2 weeks",
-  role: "Front-End Developer",
-  projectType: "Individual Project",
-},
-{
+    url: "https://imboni-learn.vercel.app/",
+    additionalLinks: [
+      {
+        label: "GitHub Repo",
+        url: "https://github.com/miracleibanze/IMBONI-Learn",
+      },
+    ],
+    projectHighlights: [
+      "Clean and responsive e-learning UI",
+      "Organized course, chapter, and lesson structure",
+      "Dynamic pages with fast routing and smooth UX",
+      "Student-focused dashboard with progress indicators",
+    ],
+    duration: "1 month, 2 weeks",
+    role: "Front-End Developer",
+    projectType: "Individual Project",
+  },
+  {
     index: 5,
     title: "IMConnect",
     description:
@@ -210,12 +210,7 @@ export const fullStackProjects = [
       "Implementing dynamic search and filter functionalities while maintaining fast load times and responsive performance.",
     skillsDeveloped:
       "Gained experience in implementing advanced filtering and responsive UI design tailored for the real estate industry.",
-    technologies: [
-      "React.js",
-      "Tailwind CSS",
-      "JavaScript",
-      "Netlify",
-    ],
+    technologies: ["React.js", "Tailwind CSS", "JavaScript", "Netlify"],
     status: "Completed",
     image: {
       img: DuhuzeProject,
@@ -236,9 +231,8 @@ export const fullStackProjects = [
     duration: "3 months",
     role: "Front-End Developer",
     projectType: "Individual Project",
-  }
+  },
 ];
-
 
 export const frontendTechnologies = {
   name: "Front-End Technologies",
@@ -267,12 +261,12 @@ export const frontendTechnologies = {
       name: "CSS",
       description:
         "CSS is a powerful tool for styling and creating visually engaging web applications. My proficiency in CSS began with foundational lessons in high school, where I first explored its potential during my Computer Science specialization in Mathematics, Computer Science, and Economics. This early exposure laid the groundwork for my advanced knowledge of modern CSS techniques, including responsive design, animations, and layouts like Flexbox and Grid. Over time, I have mastered the art of cross-browser compatibility, ensuring consistent and seamless experiences across diverse platforms. By leveraging CSS3, I have designed interfaces that not only enhance user engagement but also adhere to modern web standards. My expertise in creating visually appealing and functional designs has been a key factor in delivering exceptional user experiences.",
+      problemSolved:
+        "Fixed layout inconsistencies across browsers, ensuring seamless rendering in Chrome, Firefox, and Safari.",
       highlights: [
         "Designed responsive designs that increased user engagement by 40%",
         "Implemented complex animations for better UX.",
       ],
-      problemSolved:
-        "Fixed layout inconsistencies across browsers, ensuring seamless rendering in Chrome, Firefox, and Safari.",
       projects: [
         "IMMovies",
         "Mukingi Secondary School",
@@ -297,12 +291,12 @@ export const frontendTechnologies = {
       name: "Tailwind CSS",
       description:
         "Tailwind CSS is a utility-first framework that accelerates the development of clean and responsive user interfaces. By using Tailwind, I have drastically reduced development time while maintaining a consistent and scalable design system. Its utility classes allow me to focus on building components efficiently without sacrificing flexibility or creativity. Tailwind has been instrumental in adhering to DRY (Don't Repeat Yourself) principles, enabling me to deliver professional and polished projects that are visually consistent and highly functional.",
+      problemSolved:
+        "Eliminated repetitive CSS by integrating Tailwind for consistent UI across the project.",
       highlights: [
         "Reduced development time by 60% due to Tailwind utility classes",
         "Built components adhering to DRY principles.",
       ],
-      problemSolved:
-        "Eliminated repetitive CSS by integrating Tailwind for consistent UI across the project.",
       projects: [
         "IMMovies",
         "Mukingi Secondary School",
@@ -315,12 +309,12 @@ export const frontendTechnologies = {
       name: "JavaScript",
       description:
         "JavaScript is at the core of modern web development, and my journey with it is deeply rooted in the inspiration I gained during high school. As part of my specialization in Mathematics, Computer Science, and Economics, I was introduced to programming through Object-Oriented Programming (OOP) and Java. This early exposure sparked my passion for coding and laid the foundation for my advanced understanding of JavaScript. Today, I excel in using ES6+ features, DOM manipulation, and asynchronous programming to build dynamic and interactive web applications. From creating seamless single-page applications (SPAs) to optimizing code performance, my proficiency in JavaScript allows me to craft solutions that deliver exceptional functionality and performance.",
+      problemSolved:
+        "Resolved UI freezes caused by inefficient loops by implementing asynchronous operations with Promises and async/await.",
       highlights: [
         "Built dynamic SPAs with seamless data updates",
         "Optimized code performance by reducing execution time by 30%.",
       ],
-      problemSolved:
-        "Resolved UI freezes caused by inefficient loops by implementing asynchronous operations with Promises and async/await.",
       projects: [
         "IMMovies",
         "Mukingi Secondary School",
@@ -333,12 +327,12 @@ export const frontendTechnologies = {
       name: "React.js",
       description:
         "React.js is a powerful library for building interactive and scalable user interfaces. With a strong command of React's component-based architecture, I excel at creating reusable, maintainable, and efficient UI components. By utilizing state management tools such as Context API and React hooks, I have developed complex SPAs with seamless user experiences. My approach to React development focuses on performance optimization through techniques like lazy loading and memoization, ensuring applications remain responsive and engaging under heavy loads.",
+      problemSolved:
+        "Solved prop drilling issues by integrating Context API, simplifying state management across multiple components.",
       highlights: [
         "Developed scalable SPAs using React hooks and Context API",
         "Improved app performance through lazy loading and memoization.",
       ],
-      problemSolved:
-        "Solved prop drilling issues by integrating Context API, simplifying state management across multiple components.",
       projects: [
         "IMMovies",
         "Mukingi Secondary School",
@@ -357,12 +351,12 @@ export const backendTechnologies = {
       name: "Node.js",
       description:
         "Node.js is a versatile runtime environment that empowers developers to create fast and scalable server-side applications. My expertise in Node.js includes building RESTful APIs, handling asynchronous operations, and implementing event-driven architectures to optimize performance. By leveraging middleware and caching strategies, I have significantly enhanced API response times and ensured reliable operation for high-traffic applications. Node.js enables me to create robust back-end systems that support complex real-time interactions and seamless integration with front-end interfaces.",
+      problemSolved:
+        "Fixed memory leaks by improving garbage collection and optimizing asynchronous operations.",
       highlights: [
         "Built RESTful APIs serving 1,000+ requests daily",
         "Optimized API response time by 25% using middleware.",
       ],
-      problemSolved:
-        "Fixed memory leaks by improving garbage collection and optimizing asynchronous operations.",
       projects: ["IMConnect"],
     },
     {
@@ -370,12 +364,12 @@ export const backendTechnologies = {
       name: "Express.js",
       description:
         "Express.js is a minimalist and flexible framework that simplifies the development of robust server-side applications. With expertise in building RESTful APIs and middleware for logging, authentication, and data validation, I have delivered scalable and maintainable back-end solutions. Express.js enables me to handle routing efficiently, ensuring smooth and optimized API communication. My experience in error handling and route optimization has resolved bottlenecks, improving overall application performance and reliability.",
+      problemSolved:
+        "Resolved slow API responses by implementing route optimization and proper error handling",
       highlights: [
         "Developed middleware for logging, authentication, and data validation",
         "Built scalable backend services for e-commerce projects.",
       ],
-      problemSolved:
-        "Resolved slow API responses by implementing route optimization and proper error handling",
       projects: ["IMConnect"],
     },
   ],
@@ -389,12 +383,12 @@ export const databaseTechnologies = {
       name: "MongoDB",
       description:
         "MongoDB is a NoSQL database that provides unparalleled flexibility and scalability for modern applications. With a solid understanding of schema design and CRUD operations, I have developed robust database systems tailored to specific project needs. My expertise includes optimizing queries through indexing and leveraging aggregation pipelines to analyze and process complex datasets. MongoDB empowers me to build data-driven applications that can handle real-time interactions with efficiency and reliability.",
+      problemSolved:
+        "Resolved performance bottlenecks by implementing aggregation pipelines for data analysis.",
       highlights: [
         "Designed scalable databases for real-time apps",
         "Optimized queries with indexing, reducing query time by 40%.",
       ],
-      problemSolved:
-        "Resolved performance bottlenecks by implementing aggregation pipelines for data analysis.",
       projects: ["IMConnect"],
     },
     {
@@ -419,12 +413,12 @@ export const otherTechnologies = {
       name: "Socket.io",
       description:
         "Socket.io is an essential library for building real-time communication systems, enabling instant data transfer between clients and servers. With expertise in Socket.io, I have developed live messaging applications, event-driven systems, and real-time updates for various projects. My focus on robust error handling and reconnection strategies ensures seamless user experiences even under challenging network conditions. Socket.io allows me to deliver responsive and engaging applications that foster instant interaction.",
+      problemSolved:
+        "Resolved connection issues by implementing robust error handling and reconnection strategies.",
       highlights: [
         "Built real-time messaging apps with zero-latency",
         "Created event-driven systems for live sports scores.",
       ],
-      problemSolved:
-        "Resolved connection issues by implementing robust error handling and reconnection strategies.",
       projects: ["IMConnect"],
     },
     {
@@ -432,12 +426,12 @@ export const otherTechnologies = {
       name: "Git",
       description:
         "Git is a cornerstone of modern development workflows, facilitating version control and collaboration in team environments. My proficiency in Git includes managing complex branching strategies, resolving merge conflicts, and ensuring seamless integration of code changes. By implementing Git flow conventions and best practices, I have streamlined collaborative development processes, ensuring code quality and minimizing risks during deployment. Git enables me to work efficiently on large-scale projects with distributed teams.",
+      problemSolved:
+        "Streamlined collaboration by implementing Git flow strategies and proper commit conventions.",
       highlights: [
         "Managed team workflows with branching strategies",
         "Resolved merge conflicts efficiently in large projects.",
       ],
-      problemSolved:
-        "Streamlined collaboration by implementing Git flow strategies and proper commit conventions.",
       projects: [
         "IMMovies",
         "Mukingi Secondary School",

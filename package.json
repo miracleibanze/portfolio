@@ -9,8 +9,11 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "framer-motion": "^14.4.0",
+    "framer-motion": "^14.14.0",
+    "liquid-glass-react": "^1.1.1",
+    "liquid-glass-web-react": "^0.1.1",
     "lucide-react": "^1.60.0",
+    "mongoose": "^9.13.1",
     "next": "16.4.2",
     "react": "19.3.0",
     "react-dom": "19.3.0"
