@@ -488,7 +488,7 @@ export default function AdminPage() {
                       ...current,
                       skills: [
                         ...current.skills,
-                        { id: newId(), name: "", category: "", iconUrl: "" },
+                        { id: newId(), name: "", category: "", iconUrl: "", problemSolved: "",description: "", highlights: [], projects: []},
                       ],
                     }))
                   }
