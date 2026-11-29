@@ -25,8 +25,6 @@ const sora = Sora({
 });
 
 
-import type { Metadata } from "next";
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://ibanze-miracle.vercel.app"),
 
