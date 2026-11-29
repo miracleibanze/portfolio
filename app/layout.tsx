@@ -24,35 +24,104 @@ const sora = Sora({
   subsets: ["latin"],
 });
 
+
+import type { Metadata } from "next";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ibanze-miracle.vercel.app"),
+
   title: {
-    default: "Miracle Ibanze | Web Developer",
-    template: "%s | Miracle Ibanze",
+    default: "IBANZE Miracle | Full-Stack Web Developer",
+    template: "%s | IBANZE Miracle",
   },
+
   description:
-    "Premium portfolio for Miracle Ibanze, a Web developer building elegant, scalable digital products with precision and performance.",
+    "Explore the portfolio of IBANZE Miracle, a Full-Stack Web Developer building modern, responsive and engaging digital experiences using React, Next.js, JavaScript and other web technologies.",
+
+  applicationName: "IBANZE Miracle Portfolio",
+  authors: [{ name: "IBANZE Miracle" }],
+  creator: "IBANZE Miracle",
+  publisher: "IBANZE Miracle",
+
   keywords: [
-    "Miracle Ibanze",
-    "Web Developer",
-    "Web app Developer",
-    "Next.js Portfolio",
-    "TypeScript",
+    "IBANZE Miracle",
+    "Web Developer Rwanda",
+    "Full-Stack Developer",
     "Frontend Developer",
+    "Backend Developer",
+    "React",
+    "Next.js",
+    "JavaScript",
+    "Tailwind CSS",
+    "Web Development Portfolio",
   ],
-  openGraph: {
-    title: "Miracle Ibanze | Web Developer",
-    description:
-      "Elegant, high-performance portfolio showcasing clean engineering, refined UI, and modern product execution.",
-    siteName: "Miracle Portfolio",
-    type: "website",
+
+  alternates: {
+    canonical: "/",
   },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+
+  openGraph: {
+    type: "website",
+    url: "https://ibanze-miracle.vercel.app/",
+    siteName: "IBANZE Miracle Portfolio",
+    title: "IBANZE Miracle | Full-Stack Web Developer",
+    description:
+      "Explore the portfolio of IBANZE Miracle, a Full-Stack Web Developer building modern, responsive and engaging digital experiences.",
+    locale: "en_US",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "IBANZE Miracle - Full-Stack Web Developer Portfolio",
+        type: "image/png",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "IBANZE Miracle | Full-Stack Web Developer",
+    description:
+      "Explore the portfolio of IBANZE Miracle, a Full-Stack Web Developer building modern, responsive and engaging digital experiences.",
+    images: [
+      {
+        url: "/og-image.png",
+        alt: "IBANZE Miracle - Full-Stack Web Developer Portfolio",
+      },
+    ],
+  },
+
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
+
+  manifest: "/site.webmanifest",
+
+  category: "technology",
 };
 
 export default async function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   const portfolio = await getPortfolioData();
   return (
     <html
