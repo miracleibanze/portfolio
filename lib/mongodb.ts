@@ -39,7 +39,7 @@ export function logDatabaseError(error: unknown, context: string): void {
     "[REDACTED_MONGODB_URI]",
   );
 
-  console.error(`[portfolio] MongoDB error while ${context}:\n${details}`);
+  console.error(`[Portfolio] MongoDB error while ${context}:\n${details}`);
 }
 
 export function isDatabaseUnavailableError(error: unknown): boolean {
@@ -107,7 +107,7 @@ export async function connectToDatabase() {
   const uri = process.env.MONGODB_URI;
   if (!uri) {
     console.error(
-      "[portfolio] MongoDB connection failed: MONGODB_URI is not configured in this deployment.",
+      "[Portfolio] MongoDB connection failed: MONGODB_URI is not configured in this deployment.",
     );
     throw new DatabaseUnavailableError("MONGODB_URI is not configured.");
   }

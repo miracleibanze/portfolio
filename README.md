@@ -24,7 +24,7 @@ Copy `.env.example` to `.env.local`, then configure these server-only settings:
 ADMIN_PASSWORD=your-strong-admin-password
 ADMIN_SESSION_SECRET=your-random-secret-at-least-32-characters
 MONGODB_URI=mongodb://127.0.0.1:27017
-MONGODB_DB=portfolio
+MONGODB_DB=Portfolio
 ```
 
 Generate a session secret with

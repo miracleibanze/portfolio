@@ -22,7 +22,7 @@ export type PortfolioSkill = {
   id: string;
   name: string;
   category: string;
-  iconUrl: string;
+  iconUrl?: string;
   description: string;
   highlights: string[];
   problemSolved: string;

@@ -156,7 +156,7 @@ async function getOrCreatePortfolio(): Promise<PortfolioData> {
       { $setOnInsert: getInitialPortfolio() },
       {
         upsert: true,
-        new: true,
+        returnDocument: "after",
         runValidators: true,
         setDefaultsOnInsert: true,
       },
@@ -232,7 +232,7 @@ export async function savePortfolioData(
   const record = await PortfolioModel.findByIdAndUpdate(
     "main",
     { $set: portfolio },
-    { upsert: true, new: true, runValidators: true, setDefaultsOnInsert: true },
+    { upsert: true, returnDocument: "after", runValidators: true, setDefaultsOnInsert: true },
   ).exec();
   if (!record) {
     throw new Error("Portfolio changes could not be saved to MongoDB.");
@@ -268,7 +268,7 @@ export async function updateContactMessage(
   const record = await ContactMessageModel.findByIdAndUpdate(
     id,
     { $set: update },
-    { runValidators: true, new: true },
+    { runValidators: true, returnDocument: "after" },
   ).exec();
   return record !== null;
 }

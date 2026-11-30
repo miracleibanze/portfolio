@@ -40,7 +40,7 @@ const SkillSchema = new Schema<PortfolioSkill>(
     id: { type: String, required: true },
     name: { type: String, required: true },
     category: { type: String, required: true },
-    iconUrl: { type: String, required: true },
+    iconUrl: { type: String},
   },
   { _id: false },
 );
@@ -78,7 +78,7 @@ const PortfolioSchema = new Schema<PortfolioRecord>(
     features: { type: [FeatureSchema], required: true, default: [] },
     contacts: { type: [ContactSchema], required: true, default: [] },
   },
-  { timestamps: true, versionKey: false, collection: "portfolio" },
+  { timestamps: true, versionKey: false, collection: "Portfolio" },
 );
 
 export const PortfolioModel =
