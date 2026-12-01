@@ -33,7 +33,7 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
 
           <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
 
-          <span className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/30 text-white shadow-lg backdrop-blur-xl transition-transform duration-300 group-hover:scale-110">
+          <span className="absolute right-4 top-4 opacity-0 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/30 text-white shadow-lg backdrop-blur-xl transition-transform duration-300 group-hover:scale-110">
             <ArrowUpRight size={18} />
           </span>
         </div>
