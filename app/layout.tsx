@@ -121,6 +121,10 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const portfolio = await getPortfolioData();
+
+  const nameParts = portfolio.profile.name.trim().split(/\s+/);
+  const highlightedName = nameParts.pop() ?? "";
+  
   return (
     <html
       lang="en"
@@ -137,7 +141,7 @@ export default async function RootLayout({
               className="w-full h-full object-cover brightness-50"
             />
           </div>
-          <Navbar brandName={portfolio.profile.name} />
+          <Navbar brandName={highlightedName} />
           {children}
         </MotionConfig>
       </body>
