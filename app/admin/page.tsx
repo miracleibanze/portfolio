@@ -806,7 +806,7 @@ function SkillEditor({
       />
       <TextField
         label="Icon path or URL (optional)"
-        value={skill.iconUrl ?? "}
+        value={skill.iconUrl ?? ""}
         onChange={(iconUrl) => onChange({ iconUrl })}
       />
       <div className="flex items-end justify-end pb-2">
