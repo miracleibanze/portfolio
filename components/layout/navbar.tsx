@@ -26,7 +26,7 @@ const Navbar = ({ brandName }: { brandName: string }) => {
       >
         <nav
           aria-label="Main navigation"
-          className="glass-panel flex w-full items-center justify-between rounded-full px-4 py-2 text-darkPrimary sm:py-3 md:px-8"
+          className="glass-panel flex w-full items-center justify-between rounded-full px-6 py-2 text-darkPrimary sm:py-3 md:px-8"
         >
           <h3 className="text-2xl font-bold tracking-wide">
             <a href="#home" className="flex min-h-11 items-center">
