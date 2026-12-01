@@ -84,7 +84,7 @@ export function HeroSection({ profile, contacts }: HeroSectionProps) {
             >
               {profile.eyebrow}
             </motion.p>
-            <hr className="-mt-3 h-1 w-12 rounded-md border-0 bg-secondary" />
+            <hr className="-mt-1 h-1 w-12 rounded-md border-0 bg-secondary" />
 
             <motion.p
               initial={{ opacity: 0, y: 18 }}
