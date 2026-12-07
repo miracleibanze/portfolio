@@ -1,3 +1,5 @@
+StaticImageData
+  
 export type PortfolioProfile = {
   name: string;
   role: string;
@@ -12,7 +14,7 @@ export type PortfolioProject = {
   id: string;
   title: string;
   description: string;
-  imageUrl: string;
+  imageUrl: string | StaticImageData;
   projectUrl: string;
   repositoryUrl: string;
   technologies: string[];
