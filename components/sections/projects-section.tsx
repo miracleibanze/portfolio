@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import type { PortfolioProject } from "@/lib/contact";
 import { Reveal } from "@/components/ui/reveal";
@@ -5,6 +7,15 @@ import { ArrowUpRight, ExternalLink } from "lucide-react";
 
 type ProjectsSectionProps = {
   projects: PortfolioProject[];
+};
+
+const fallbackProjectImages: Record<string, string> = {
+  "imboni-learn": "/IMBONILearn.png",
+  imconnect: "/IMConnectProject.jpg",
+  "duhuze-real-estate": "/DuhuzeProject.png",
+  immovies: "/IMMoviesProject.png",
+  "mukingi-secondary-school": "/MukingiSSProject.png",
+  brainwave: "/brainwaveProject.png",
 };
 
 const truncateText = (text: string, maxLength = 110) =>
@@ -28,6 +39,10 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
             unoptimized
+            onError={(event) => {
+              const fallback = fallbackProjectImages[project.id];
+              if (fallback) event.currentTarget.src = fallback;
+            }}
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
 
