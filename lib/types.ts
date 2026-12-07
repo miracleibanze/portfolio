@@ -1,4 +1,4 @@
-StaticImageData
+import { StaticImageData } from 'next/image';
   
 export type PortfolioProfile = {
   name: string;
