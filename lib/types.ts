@@ -1,5 +1,3 @@
-import { StaticImageData } from 'next/image';
-  
 export type PortfolioProfile = {
   name: string;
   role: string;
@@ -14,7 +12,7 @@ export type PortfolioProject = {
   id: string;
   title: string;
   description: string;
-  imageUrl: string | StaticImageData;
+  imageUrl: string;
   projectUrl: string;
   repositoryUrl: string;
   technologies: string[];

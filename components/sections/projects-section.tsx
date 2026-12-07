@@ -13,17 +13,17 @@ const truncateText = (text: string, maxLength = 110) =>
 function ProjectCard({ project }: { project: PortfolioProject }) {
   function getTechnologyIcon(name: string) {
     const slug = name.toLowerCase().replace(/[^a-z0-9]/g, "");
-
     return slug ? `https://cdn.simpleicons.org/${slug}` : null;
   }
 
   const Github = getTechnologyIcon("github");
+
   return (
-    <article className="glass-panel group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-white/10 transition-all duration-300 hover:-translate-y-1 hover:border-secondary/40 hover:shadow-[0_16px_40px_rgba(0,0,0,0.12)]">
+    <article className="glass-panel group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-white/10 transition-all duration-300 hover:-translate-y-1 hover:border-secondary/40">
       {project.imageUrl && (
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/5">
           <Image
-            src={typeof project.image === 'string' ? project.image : project.image.src}
+            src={project.imageUrl}
             alt={`${project.title} preview`}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -33,7 +33,7 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
 
           <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
 
-          <span className="absolute right-4 top-4 opacity-0 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/30 text-white shadow-lg backdrop-blur-xl transition-transform duration-300 group-hover:scale-110">
+          <span className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/30 text-white opacity-0 shadow-lg backdrop-blur-xl transition-opacity duration-300 group-hover:opacity-100">
             <ArrowUpRight size={18} />
           </span>
         </div>
@@ -44,11 +44,9 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
           <h3 className="text-xl font-semibold tracking-tight text-darkPrimary">
             {project.title}
           </h3>
-
           <p className="mt-3 text-sm leading-6 text-darkPrimary/70">
             {truncateText(project.description)}
           </p>
-
           {project.description.length > 110 && (
             <p className="mt-1 text-sm font-semibold text-secondary">
               More about this project
