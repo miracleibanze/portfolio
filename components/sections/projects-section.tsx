@@ -23,7 +23,7 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
       {project.imageUrl && (
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/5">
           <Image
-            src={project.imageUrl}
+            src={typeof project.image === 'string' ? project.image : project.image.src}
             alt={`${project.title} preview`}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
