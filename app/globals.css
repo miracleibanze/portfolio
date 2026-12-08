@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -6,7 +7,7 @@
   --primary: #093be0;
   --secondary: #efba0b;
   --text: #03003c;
-  --muted: rgba(128, 128, 128, 0.625);
+  --muted: #8080809f;
 }
 
 @theme inline {
@@ -16,6 +17,8 @@
   --color-secondary: var(--secondary);
   --color-darkPrimary: var(--text);
   --color-muted: var(--muted);
+  /* --font-display: "MonteCarlo", cursive; */
+  --font-display: "Nunito", sans-serif;
 }
 
 html {
@@ -65,10 +68,9 @@ button {
 
 .button-gradient-primary {
   background-image: linear-gradient(
-    35deg,
-    color-mix(in srgb, var(--primary) 82%, #03012b) 0%,
-    var(--primary) 58%,
-    color-mix(in srgb, var(--primary) 76%, white) 100%
+    color-mix(in srgb, var(--primary) 50%, white) 0%,
+    var(--primary) 70%,
+    color-mix(in srgb, var(--primary) 82%, #03012b) 100%
   );
 }
 
@@ -83,32 +85,36 @@ button {
 
 .hero-image-glow {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 20;
-  width: 80%;
+  z-index: 0;
+  width: 100%;
   aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
+  clip-path: circle();
   background: radial-gradient(
     circle,
-    rgb(9 59 224 / 0.16) 0%,
-    transparent 70%
+    #093be080 0%,
+    #093be0e6 48%,
+    transparent 72%
   );
   pointer-events: none;
 }
 
-.hero-glass-frame {
-  border: 1px solid rgb(255 255 255 / 0.82);
-  background: rgb(255 255 255 / 0.3);
-  box-shadow:
-    0 30px 90px -44px rgb(3 1 43 / 0.36),
-    inset 0 1px 0 rgb(255 255 255 / 0.8);
-  backdrop-filter: blur(18px);
+.hero-glass-text {
+  background: linear-gradient(
+    110deg,
+    #1d4ed8 0%,
+    #60a5fa 64%,
+    #1e40af 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px #ffffff;
+  filter: drop-shadow(0 2px 6px #03081938);
 }
 
 article {
-  color: #e0ae09;
+  color: var(--secondary);
 }
 .bg-watery {
   position: relative;
