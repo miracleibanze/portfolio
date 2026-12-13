@@ -30,9 +30,23 @@ MONGODB_DB=Portfolio
 Generate a session secret with
 `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`.
 Use your MongoDB Atlas connection string for `MONGODB_URI` when using Atlas.
-The admin dashboard at `/admin` lets you edit profile details, projects, skills,
-strengths, and contact links. The public contact form submits to `/api/contact`;
-submissions appear in the dashboard inbox.
+The admin dashboard at `/admin` lets you edit profile details, project case
+studies (full descriptions, problems solved, skills used, and links), skill
+details (descriptions, problems solved, highlights, and related projects),
+strengths, and contact links. Project cards and skill entries link to their
+individual detail pages. The homepage loads summary fields; each detail page
+loads the complete record it displays. The public contact form submits to
+`/api/contact`; submissions appear in the dashboard inbox.
+
+Project images can be uploaded, replaced, or deleted from the admin dashboard.
+JPEG, PNG, and WebP files up to 2 MB are stored as base64 data URL strings in
+the `ProjectImages` MongoDB collection, keyed by project ID. Projects without
+an image display an inline SVG placeholder.
+
+The admin dashboard also supports uploading a profile photo (JPEG, PNG, or
+WebP, up to 2 MB) and a CV (PDF, up to 5 MB). These are stored as base64 data
+URL strings in the `PortfolioAssets` MongoDB collection and replace the saved
+profile URLs while uploaded. Deleting an upload restores its saved URL.
 
 `lib/constants.ts` provides the initial portfolio content. On first database
 access, it seeds a MongoDB `portfolio` document from these constants; later

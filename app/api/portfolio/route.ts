@@ -1,8 +1,8 @@
-import { getPortfolioData } from "@/lib/contact";
+import { getPortfolioSummary } from "@/lib/contact";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  return Response.json(await getPortfolioData());
+  return Response.json(await getPortfolioSummary());
 }

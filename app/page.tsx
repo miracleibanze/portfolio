@@ -5,12 +5,12 @@ import SkillsSection from "@/components/sections/skills-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
 import { WhatIBringSection } from "@/components/sections/what-i-bring-section";
 import { ContactSection } from "@/components/sections/contact";
-import { getPortfolioData } from "@/lib/contact";
+import { getPortfolioSummary } from "@/lib/contact";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const portfolio = await getPortfolioData();
+  const portfolio = await getPortfolioSummary();
   const Hr: React.ReactNode = (
     <hr className="mt-24 bg-secondary/30 border-0 h-0.5 w-full max-w-screen-xl mx-auto " />
   );
@@ -30,7 +30,6 @@ export default async function Home() {
           <WhatIBringSection features={portfolio.features} />
           {Hr}
           <ContactSection contacts={portfolio.contacts} />
-          <Footer contacts={portfolio.contacts} profile={portfolio.profile} />
         </main>
       </div>
     </PageShell>

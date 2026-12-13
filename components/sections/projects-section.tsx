@@ -1,27 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import type { PortfolioProject } from "@/lib/contact";
+import Link from "next/link";
+import type { PortfolioProjectSummary } from "@/lib/contact";
 import { Reveal } from "@/components/ui/reveal";
+import { ProjectImage } from "@/components/ui/project-image";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 
 type ProjectsSectionProps = {
-  projects: PortfolioProject[];
-};
-
-const fallbackProjectImages: Record<string, string> = {
-  "imboni-learn": "/IMBONILearn.png",
-  imconnect: "/IMConnectProject.jpg",
-  "duhuze-real-estate": "/DuhuzeProject.png",
-  immovies: "/IMMoviesProject.png",
-  "mukingi-secondary-school": "/MukingiSSProject.png",
-  brainwave: "/brainwaveProject.png",
+  projects: PortfolioProjectSummary[];
 };
 
 const truncateText = (text: string, maxLength = 110) =>
   text.length > maxLength ? `${text.slice(0, maxLength).trim()}...` : text;
 
-function ProjectCard({ project }: { project: PortfolioProject }) {
+function ProjectCard({ project }: { project: PortfolioProjectSummary }) {
   function getTechnologyIcon(name: string) {
     const slug = name.toLowerCase().replace(/[^a-z0-9]/g, "");
     return slug ? `https://cdn.simpleicons.org/${slug}` : null;
@@ -31,19 +24,16 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
 
   return (
     <article className="glass-panel group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-white/10 transition-all duration-300 hover:-translate-y-1 hover:border-secondary/40">
-      {project.imageUrl && (
+      <Link
+        href={`/projects/${encodeURIComponent(project.id)}`}
+        aria-label={`Read the ${project.title} case study`}
+        className="block"
+      >
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/5">
-          <Image
+          <ProjectImage
             src={project.imageUrl}
             alt={`${project.title} preview`}
-            fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            unoptimized
-            onError={(event) => {
-              const fallback = fallbackProjectImages[project.id];
-              if (fallback) event.currentTarget.src = fallback;
-            }}
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
 
           <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
@@ -52,21 +42,28 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
             <ArrowUpRight size={18} />
           </span>
         </div>
-      )}
+      </Link>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex-1">
           <h3 className="text-xl font-semibold tracking-tight text-darkPrimary">
-            {project.title}
+            <Link
+              href={`/projects/${encodeURIComponent(project.id)}`}
+              className="hover:text-secondary"
+            >
+              {project.title}
+            </Link>
           </h3>
           <p className="mt-3 text-sm leading-6 text-darkPrimary/70">
             {truncateText(project.description)}
           </p>
-          {project.description.length > 110 && (
-            <p className="mt-1 text-sm font-semibold text-secondary">
-              More about this project
-            </p>
-          )}
+          <Link
+            href={`/projects/${encodeURIComponent(project.id)}`}
+            className="mt-2 inline-flex text-sm font-semibold text-secondary hover:underline"
+          >
+            View case study
+            <ArrowUpRight size={16} className="ml-1" />
+          </Link>
 
           <div className="mt-5 flex flex-wrap gap-2">
             {project.technologies.map((technology) => (

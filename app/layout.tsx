@@ -5,7 +5,8 @@ import "./globals.css";
 import Image from "next/image";
 import background from "@/public/ttten.svg";
 import Navbar from "@/components/layout/navbar";
-import { getPortfolioData } from "@/lib/contact";
+import { getPortfolioSummary } from "@/lib/contact";
+import { Footer } from "@/components/layout/footer";
 
 export const dynamic = "force-dynamic";
 export const viewport: Viewport = {
@@ -23,7 +24,6 @@ const sora = Sora({
   variable: "--font-sora",
   subsets: ["latin"],
 });
-
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ibanze-miracle.vercel.app"),
@@ -120,11 +120,11 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const portfolio = await getPortfolioData();
+  const portfolio = await getPortfolioSummary();
 
   const nameParts = portfolio.profile.name.trim().split(/\s+/);
   const highlightedName = nameParts.pop() ?? "";
-  
+
   return (
     <html
       lang="en"
@@ -138,11 +138,12 @@ export default async function RootLayout({
               alt="bg"
               width={1000}
               height={800}
-              className="w-full h-full object-cover brightness-50"
+              className="w-full h-full object-cover brightness-50 -z-10 relative"
             />
           </div>
           <Navbar brandName={highlightedName} />
           {children}
+          <Footer contacts={portfolio.contacts} profile={portfolio.profile} />
         </MotionConfig>
       </body>
     </html>

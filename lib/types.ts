@@ -12,11 +12,24 @@ export type PortfolioProject = {
   id: string;
   title: string;
   description: string;
+  longDescription: string;
+  problemSolved: string[];
   imageUrl: string;
   projectUrl: string;
   repositoryUrl: string;
   technologies: string[];
 };
+
+export type PortfolioProjectSummary = Pick<
+  PortfolioProject,
+  | "id"
+  | "title"
+  | "description"
+  | "imageUrl"
+  | "projectUrl"
+  | "repositoryUrl"
+  | "technologies"
+>;
 
 export type PortfolioSkill = {
   id: string;
@@ -25,9 +38,14 @@ export type PortfolioSkill = {
   iconUrl?: string;
   description: string;
   highlights: string[];
-  problemSolved: string;
+  problemSolved: string[];
   projects: string[];
 };
+
+export type PortfolioSkillSummary = Pick<
+  PortfolioSkill,
+  "id" | "name" | "category" | "iconUrl" | "description"
+>;
 
 export type PortfolioFeature = {
   id: string;
@@ -54,6 +72,14 @@ export type PortfolioData = {
   profile: PortfolioProfile;
   projects: PortfolioProject[];
   skills: PortfolioSkill[];
+  features: PortfolioFeature[];
+  contacts: PortfolioContact[];
+};
+
+export type PortfolioSummary = {
+  profile: PortfolioProfile;
+  projects: PortfolioProjectSummary[];
+  skills: PortfolioSkillSummary[];
   features: PortfolioFeature[];
   contacts: PortfolioContact[];
 };

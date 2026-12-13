@@ -9,6 +9,14 @@ import type {
   PortfolioProject,
   PortfolioSkill,
 } from "@/lib/contact";
+import { getProjectImageApiUrl } from "@/lib/project-image-urls";
+import { ProjectImage } from "@/components/ui/project-image";
+import {
+  getPortfolioAssetUrl,
+  type PortfolioAssetId,
+} from "@/lib/portfolio-asset-urls";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 
 type AdminResponse = {
   portfolio: PortfolioData;
@@ -31,7 +39,8 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
 
 const fieldClass =
   "mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200";
-const cardClass = "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm";
+const cardClass =
+  "rounded-2xl border border-slate-200 bg-white/50 backdrop z-0 relative p-5 shadow-sm";
 
 function TextField({
   label,
@@ -177,7 +186,9 @@ export default function AdminPage() {
       setStorageAvailable(true);
     } catch (logoutError) {
       setError(
-        logoutError instanceof Error ? logoutError.message : "Unable to sign out.",
+        logoutError instanceof Error
+          ? logoutError.message
+          : "Unable to sign out.",
       );
     }
   }
@@ -202,7 +213,9 @@ export default function AdminPage() {
       setNotice("Portfolio changes saved.");
     } catch (saveError) {
       setError(
-        saveError instanceof Error ? saveError.message : "Unable to save changes.",
+        saveError instanceof Error
+          ? saveError.message
+          : "Unable to save changes.",
       );
     } finally {
       setSaving(false);
@@ -323,18 +336,22 @@ export default function AdminPage() {
           className="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-amber-950"
         >
           MongoDB is unavailable. You are viewing the built-in default content;
-          edits and contact messages cannot be saved until the database reconnects.
+          edits and contact messages cannot be saved until the database
+          reconnects.
         </p>
       )}
       {notice && (
-        <p role="status" className="mb-4 rounded-lg bg-green-50 p-3 text-green-800">
+        <p
+          role="status"
+          className="mb-4 rounded-lg bg-green-50 p-3 text-green-800"
+        >
           {notice}
         </p>
       )}
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <form onSubmit={savePortfolio} className="space-y-6">
-          <section className={cardClass}>
+          <section className={cardClass} id="home">
             <SectionHeading
               title="Profile"
               description="These details appear in the homepage hero."
@@ -373,7 +390,7 @@ export default function AdminPage() {
                 }
               />
               <TextField
-                label="Resume URL"
+                label="Resume URL (used when no CV is uploaded)"
                 value={portfolio.profile.resumeUrl}
                 onChange={(resumeUrl) =>
                   updatePortfolio((current) => ({
@@ -383,7 +400,7 @@ export default function AdminPage() {
                 }
               />
               <TextField
-                label="Portrait image path"
+                label="Portrait image path (used when no photo is uploaded)"
                 value={portfolio.profile.portraitUrl}
                 onChange={(portraitUrl) =>
                   updatePortfolio((current) => ({
@@ -392,6 +409,16 @@ export default function AdminPage() {
                   }))
                 }
               />
+              <div className="sm:col-span-2 grid gap-6 md:grid-cols-2">
+                <PortfolioAssetUploader
+                  assetId="profile-image"
+                  fallbackUrl={portfolio.profile.portraitUrl}
+                />
+                <PortfolioAssetUploader
+                  assetId="resume"
+                  fallbackUrl={portfolio.profile.resumeUrl}
+                />
+              </div>
               <TextField
                 label="Footer tagline"
                 value={portfolio.profile.footerBlurb}
@@ -417,7 +444,7 @@ export default function AdminPage() {
             </div>
           </section>
 
-          <section className={cardClass}>
+          <section className={cardClass} id="projects">
             <SectionHeading
               title="Projects"
               description="Add projects and their links, images, and technologies."
@@ -433,6 +460,8 @@ export default function AdminPage() {
                           id: newId(),
                           title: "",
                           description: "",
+                          longDescription: "",
+                          problemSolved: [],
                           imageUrl: "",
                           projectUrl: "",
                           repositoryUrl: "",
@@ -476,7 +505,7 @@ export default function AdminPage() {
             </div>
           </section>
 
-          <section className={cardClass}>
+          <section className={cardClass} id="skills">
             <SectionHeading
               title="Skills"
               description="Group skills by category, for example Frontend or Backend."
@@ -488,7 +517,16 @@ export default function AdminPage() {
                       ...current,
                       skills: [
                         ...current.skills,
-                        { id: newId(), name: "", category: "", iconUrl: "", problemSolved: "",description: "", highlights: [], projects: []},
+                        {
+                          id: newId(),
+                          name: "",
+                          category: "",
+                          iconUrl: "",
+                          problemSolved: [],
+                          description: "",
+                          highlights: [],
+                          projects: [],
+                        },
                       ],
                     }))
                   }
@@ -503,6 +541,7 @@ export default function AdminPage() {
                 <SkillEditor
                   key={skill.id}
                   skill={skill}
+                  projects={portfolio.projects}
                   onChange={(changes) =>
                     updatePortfolio((current) => ({
                       ...current,
@@ -527,7 +566,7 @@ export default function AdminPage() {
             </div>
           </section>
 
-          <section className={cardClass}>
+          <section className={cardClass} id="what-i-bring">
             <SectionHeading
               title="What I bring"
               description="Edit the strengths shown on your homepage."
@@ -575,7 +614,7 @@ export default function AdminPage() {
             </div>
           </section>
 
-          <section className={cardClass}>
+          <section className={cardClass} id="contact">
             <SectionHeading
               title="Contact details"
               description="These links appear beside the contact form."
@@ -683,7 +722,10 @@ export default function AdminPage() {
                   <button
                     type="button"
                     onClick={() =>
-                      void updateMessage(message, message.read ? "unread" : "read")
+                      void updateMessage(
+                        message,
+                        message.read ? "unread" : "read",
+                      )
                     }
                     className="font-semibold text-blue-700 underline"
                   >
@@ -700,7 +742,9 @@ export default function AdminPage() {
               </article>
             ))}
             {messages.length === 0 && (
-              <p className="text-sm text-slate-500">No messages received yet.</p>
+              <p className="text-sm text-slate-500">
+                No messages received yet.
+              </p>
             )}
           </div>
         </aside>
@@ -721,6 +765,162 @@ function RemoveButton({ onClick }: { onClick: () => void }) {
   );
 }
 
+function PortfolioAssetUploader({
+  assetId,
+  fallbackUrl,
+}: {
+  assetId: PortfolioAssetId;
+  fallbackUrl: string;
+}) {
+  const imageEndpoint = getPortfolioAssetUrl(assetId, true);
+  const isImage = assetId === "profile-image";
+  const [uploaded, setUploaded] = useState(false);
+  const [cacheKey, setCacheKey] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    async function checkUploadedAsset() {
+      try {
+        const response = await fetch(imageEndpoint, { method: "HEAD" });
+        if (!active) return;
+        if (response.ok) {
+          setUploaded(true);
+          setCacheKey(Date.now());
+        } else if (response.status === 404) {
+          setUploaded(false);
+        } else {
+          throw new Error("Unable to check the uploaded file.");
+        }
+      } catch (checkError) {
+        if (!active) return;
+        setError(
+          checkError instanceof Error
+            ? checkError.message
+            : "Unable to check the uploaded file.",
+        );
+      }
+    }
+
+    void checkUploadedAsset();
+    return () => {
+      active = false;
+    };
+  }, [imageEndpoint]);
+
+  async function uploadFile(file: File) {
+    setBusy(true);
+    setError("");
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      await request(imageEndpoint, { method: "POST", body: formData });
+      setUploaded(true);
+      setCacheKey(Date.now());
+    } catch (uploadError) {
+      setError(
+        uploadError instanceof Error
+          ? uploadError.message
+          : "Unable to upload the file.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function deleteFile() {
+    setBusy(true);
+    setError("");
+    try {
+      await request(imageEndpoint, { method: "DELETE" });
+      setUploaded(false);
+    } catch (deleteError) {
+      setError(
+        deleteError instanceof Error
+          ? deleteError.message
+          : "Unable to delete the file.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const assetUrl = uploaded
+    ? `${imageEndpoint}${isImage ? `?v=${cacheKey}` : ""}`
+    : fallbackUrl;
+
+  return (
+    <div className="rounded-xl border border-slate-200 p-4">
+      <p className="text-sm font-semibold text-slate-800">
+        {isImage ? "Profile photo" : "Curriculum vitae"}
+      </p>
+      {isImage ? (
+        <div className="relative mt-3 aspect-square w-40 overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+          <ProjectImage
+            src={assetUrl}
+            alt="Profile photo preview"
+            sizes="160px"
+          />
+        </div>
+      ) : (
+        <div className="mt-3 min-h-10 text-sm text-slate-600">
+          {assetUrl ? (
+            <a
+              href={assetUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-blue-700 underline"
+            >
+              {uploaded ? "View uploaded CV" : "Open current CV URL"}
+            </a>
+          ) : (
+            <span>No CV uploaded.</span>
+          )}
+        </div>
+      )}
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <label className="inline-flex min-h-10 cursor-pointer items-center rounded-lg bg-blue-700 px-4 text-sm font-semibold text-white hover:bg-blue-800">
+          {busy ? "Working..." : uploaded ? "Change file" : "Upload file"}
+          <input
+            type="file"
+            accept={isImage ? "image/jpeg,image/png,image/webp" : "application/pdf,.pdf"}
+            disabled={busy}
+            className="sr-only"
+            onChange={(event) => {
+              const file = event.currentTarget.files?.[0];
+              if (file) void uploadFile(file);
+              event.currentTarget.value = "";
+            }}
+          />
+        </label>
+        {uploaded && (
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => void deleteFile()}
+            className="min-h-10 rounded-lg border border-red-300 px-4 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50"
+          >
+            Delete upload
+          </button>
+        )}
+      </div>
+      <p className="mt-2 text-xs text-slate-500">
+        {isImage
+          ? "JPEG, PNG, or WebP up to 2 MB."
+          : "PDF up to 5 MB."}{" "}
+        Uploading a file overrides the URL above; deleting it restores that URL.
+      </p>
+      {error && (
+        <p role="alert" className="mt-2 text-sm text-red-700">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function ProjectEditor({
   project,
   onChange,
@@ -730,88 +930,356 @@ function ProjectEditor({
   onChange: (changes: Partial<PortfolioProject>) => void;
   onRemove: () => void;
 }) {
+  const [expanded, setExpanded] = useState(false);
+  const imageEndpoint = getProjectImageApiUrl(project.id, true);
+  const [imageSrc, setImageSrc] = useState(project.imageUrl);
+  const [hasUploadedImage, setHasUploadedImage] = useState(false);
+  const [imageBusy, setImageBusy] = useState(false);
+  const [imageError, setImageError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    async function checkUploadedImage() {
+      try {
+        const response = await fetch(imageEndpoint, { method: "HEAD" });
+        if (!active) return;
+        if (response.ok) {
+          setHasUploadedImage(true);
+          setImageSrc(`${imageEndpoint}?v=${Date.now()}`);
+        } else if (response.status === 404) {
+          setHasUploadedImage(false);
+          setImageSrc(project.imageUrl);
+        } else {
+          throw new Error("Unable to check the current project image.");
+        }
+      } catch (error) {
+        if (!active) return;
+        setImageError(
+          error instanceof Error
+            ? error.message
+            : "Unable to check the current project image.",
+        );
+      }
+    }
+
+    void checkUploadedImage();
+    return () => {
+      active = false;
+    };
+  }, [imageEndpoint, project.imageUrl]);
+
+  async function uploadImage(file: File) {
+    setImageBusy(true);
+    setImageError("");
+    try {
+      const formData = new FormData();
+      formData.append("image", file);
+      await request(imageEndpoint, { method: "POST", body: formData });
+      setHasUploadedImage(true);
+      setImageSrc(`${imageEndpoint}?v=${Date.now()}`);
+    } catch (error) {
+      setImageError(
+        error instanceof Error ? error.message : "Unable to upload the image.",
+      );
+    } finally {
+      setImageBusy(false);
+    }
+  }
+
+  async function deleteImage() {
+    setImageBusy(true);
+    setImageError("");
+    try {
+      await request(imageEndpoint, { method: "DELETE" });
+      setHasUploadedImage(false);
+      setImageSrc("");
+      onChange({ imageUrl: "" });
+    } catch (error) {
+      setImageError(
+        error instanceof Error ? error.message : "Unable to delete the image.",
+      );
+    } finally {
+      setImageBusy(false);
+    }
+  }
+
   return (
     <div className="rounded-xl border border-slate-200 p-4">
-      <div className="mb-3 flex justify-end">
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-controls={`project-editor-${project.id}`}
+          onClick={() => setExpanded((current) => !current)}
+          className="flex min-h-11 flex-1 items-center justify-between gap-3 rounded-lg px-2 text-left font-semibold text-slate-800 hover:bg-slate-50"
+        >
+          <span>{project.title || "Untitled project"}</span>
+          <ChevronDown
+            aria-hidden="true"
+            className={`size-5 shrink-0 text-slate-500 transition-transform duration-300 ${expanded ? "rotate-180" : ""}`}
+          />
+        </button>
         <RemoveButton onClick={onRemove} />
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <TextField
-          label="Project title"
-          value={project.title}
-          onChange={(title) => onChange({ title })}
-          required
-        />
-        <TextField
-          label="Image path or URL"
-          value={project.imageUrl}
-          onChange={(imageUrl) => onChange({ imageUrl })}
-        />
-        <TextField
-          label="Live project URL"
-          value={project.projectUrl}
-          onChange={(projectUrl) => onChange({ projectUrl })}
-        />
-        <TextField
-          label="Repository URL"
-          value={project.repositoryUrl}
-          onChange={(repositoryUrl) => onChange({ repositoryUrl })}
-        />
-        <TextField
-          label="Technologies (comma separated)"
-          value={project.technologies.join(", ")}
-          onChange={(value) =>
-            onChange({
-              technologies: value
-                .split(",")
-                .map((item) => item.trim())
-                .filter(Boolean),
-            })
-          }
-        />
-        <div className="sm:col-span-2">
-          <TextAreaField
-            label="Description"
-            value={project.description}
-            onChange={(description) => onChange({ description })}
-          />
-        </div>
-      </div>
+      <AnimatePresence initial={false}>
+        {expanded && (
+          <motion.div
+            id={`project-editor-${project.id}`}
+            key="project-fields"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden"
+          >
+            <div className="grid gap-4 pt-4 sm:grid-cols-2">
+              <div className="sm:col-span-2">
+                <p className="text-sm font-medium text-slate-700">
+                  Project image
+                </p>
+                <div className="relative mt-2 aspect-[16/9] max-w-xl overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+                  <ProjectImage
+                    src={imageSrc}
+                    alt={`${project.title || "Project"} preview`}
+                    sizes="(max-width: 768px) 100vw, 576px"
+                  />
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-3">
+                  <label className="inline-flex min-h-10 cursor-pointer items-center rounded-lg bg-blue-700 px-4 text-sm font-semibold text-white hover:bg-blue-800">
+                    {imageBusy
+                      ? "Working..."
+                      : hasUploadedImage
+                        ? "Change image"
+                        : "Upload image"}
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      disabled={imageBusy}
+                      className="sr-only"
+                      onChange={(event) => {
+                        const file = event.currentTarget.files?.[0];
+                        if (file) void uploadImage(file);
+                        event.currentTarget.value = "";
+                      }}
+                    />
+                  </label>
+                  {(hasUploadedImage || project.imageUrl) && (
+                    <button
+                      type="button"
+                      disabled={imageBusy}
+                      onClick={() => void deleteImage()}
+                      className="min-h-10 rounded-lg border border-red-300 px-4 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50"
+                    >
+                      Delete image
+                    </button>
+                  )}
+                  <span className="text-xs text-slate-500">
+                    JPEG, PNG, or WebP up to 2 MB. Save new projects before
+                    uploading; leave blank for the SVG placeholder.
+                  </span>
+                </div>
+                {imageError && (
+                  <p role="alert" className="mt-2 text-sm text-red-700">
+                    {imageError}
+                  </p>
+                )}
+              </div>
+              <TextField
+                label="Project title"
+                value={project.title}
+                onChange={(title) => onChange({ title })}
+                required
+              />
+              <TextField
+                label="Live project URL"
+                value={project.projectUrl}
+                onChange={(projectUrl) => onChange({ projectUrl })}
+              />
+              <TextField
+                label="Repository URL"
+                value={project.repositoryUrl}
+                onChange={(repositoryUrl) => onChange({ repositoryUrl })}
+              />
+              <TextField
+                label="Skills & technologies (comma separated)"
+                value={project.technologies.join(", ")}
+                onChange={(value) =>
+                  onChange({
+                    technologies: value
+                      .split(",")
+                      .map((item) => item.trim())
+                      .filter(Boolean),
+                  })
+                }
+              />
+              <div className="sm:col-span-2">
+                <TextAreaField
+                  label="Short description"
+                  value={project.description}
+                  onChange={(description) => onChange({ description })}
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <TextAreaField
+                  label="Full project description"
+                  value={project.longDescription}
+                  onChange={(longDescription) => onChange({ longDescription })}
+                  rows={5}
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <TextAreaField
+                  label="Problems solved (one per line)"
+                  value={project.problemSolved.join("\n")}
+                  onChange={(value) =>
+                    onChange({
+                      problemSolved: value
+                        .split(/\r?\n/)
+                        .map((item) => item.trim())
+                        .filter(Boolean),
+                    })
+                  }
+                  rows={4}
+                />
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
 
 function SkillEditor({
   skill,
+  projects,
   onChange,
   onRemove,
 }: {
   skill: PortfolioSkill;
+  projects: PortfolioProject[];
   onChange: (changes: Partial<PortfolioSkill>) => void;
   onRemove: () => void;
 }) {
+  const [expanded, setExpanded] = useState(false);
+
   return (
-    <div className="grid gap-4 rounded-xl border border-slate-200 p-4 sm:grid-cols-2">
-      <TextField
-        label="Skill"
-        value={skill.name}
-        onChange={(name) => onChange({ name })}
-        required
-      />
-      <TextField
-        label="Category"
-        value={skill.category}
-        onChange={(category) => onChange({ category })}
-        required
-      />
-      <TextField
-        label="Icon path or URL (optional)"
-        value={skill.iconUrl ?? ""}
-        onChange={(iconUrl) => onChange({ iconUrl })}
-      />
-      <div className="flex items-end justify-end pb-2">
+    <div className="rounded-xl border border-slate-200 p-4">
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-controls={`skill-editor-${skill.id}`}
+          onClick={() => setExpanded((current) => !current)}
+          className="flex min-h-11 flex-1 items-center justify-between gap-3 rounded-lg px-2 text-left font-semibold text-slate-800 hover:bg-slate-50"
+        >
+          <span>{skill.name || "Untitled skill"}</span>
+          <ChevronDown
+            aria-hidden="true"
+            className={`size-5 shrink-0 text-slate-500 transition-transform duration-300 ${expanded ? "rotate-180" : ""}`}
+          />
+        </button>
         <RemoveButton onClick={onRemove} />
       </div>
+      <AnimatePresence initial={false}>
+        {expanded && (
+          <motion.div
+            id={`skill-editor-${skill.id}`}
+            key="skill-fields"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden"
+          >
+            <div className="grid gap-4 pt-4 sm:grid-cols-2">
+              <TextField
+                label="Skill"
+                value={skill.name}
+                onChange={(name) => onChange({ name })}
+                required
+              />
+              <TextField
+                label="Category"
+                value={skill.category}
+                onChange={(category) => onChange({ category })}
+                required
+              />
+              <TextField
+                label="Icon path or URL (optional)"
+                value={skill.iconUrl ?? ""}
+                onChange={(iconUrl) => onChange({ iconUrl })}
+              />
+              <div className="sm:col-span-2">
+                <TextAreaField
+                  label="Full skill description"
+                  value={skill.description}
+                  onChange={(description) => onChange({ description })}
+                  rows={4}
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <TextAreaField
+                  label="Problems solved (one per line)"
+                  value={skill.problemSolved.join("\n")}
+                  onChange={(value) =>
+                    onChange({
+                      problemSolved: value
+                        .split(/\r?\n/)
+                        .map((item) => item.trim())
+                        .filter(Boolean),
+                    })
+                  }
+                  rows={4}
+                />
+              </div>
+              <TextField
+                label="Highlights (comma separated)"
+                value={skill.highlights.join(", ")}
+                onChange={(value) =>
+                  onChange({
+                    highlights: value
+                      .split(",")
+                      .map((item) => item.trim())
+                      .filter(Boolean),
+                  })
+                }
+              />
+              {projects.length > 0 && (
+                <fieldset className="sm:col-span-2">
+                  <legend className="text-sm font-medium text-slate-700">
+                    Projects demonstrating this skill
+                  </legend>
+                  <div className="mt-2 flex flex-wrap gap-3">
+                    {projects.map((project) => (
+                      <label
+                        key={project.id}
+                        className="flex items-center gap-2 text-sm text-slate-600"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={skill.projects.includes(project.id)}
+                          onChange={(event) =>
+                            onChange({
+                              projects: event.target.checked
+                                ? [...skill.projects, project.id]
+                                : skill.projects.filter(
+                                    (id) => id !== project.id,
+                                  ),
+                            })
+                          }
+                        />
+                        {project.title || "Untitled project"}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

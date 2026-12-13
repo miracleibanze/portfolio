@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 const smoothEase = [0.22, 1, 0.36, 1] as const;
 
@@ -18,7 +18,14 @@ export function Reveal({
   delay = 0,
   distance = 16,
 }: RevealProps) {
-  const reduceMotion = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion();
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  useEffect(() => {
+    if (prefersReducedMotion !== null) {
+      setReduceMotion(prefersReducedMotion);
+    }
+  }, [prefersReducedMotion]);
 
   return (
     <motion.div

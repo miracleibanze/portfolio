@@ -1,15 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import type { PortfolioSkill } from "@/lib/contact";
+import type { PortfolioSkillSummary } from "@/lib/contact";
 import { ArrowUpRight, Code2, Orbit } from "lucide-react";
 import Link from "next/link";
 import { Reveal } from "@/components/ui/reveal";
 
 type SkillsSectionProps = {
-  skills: PortfolioSkill[];
+  skills: PortfolioSkillSummary[];
 };
 
 const technologyIcons: Record<string, string> = {
@@ -71,9 +71,6 @@ const slideVariants = {
 
 export default function SkillsSection({ skills }: SkillsSectionProps) {
   const [view, setView] = useState<"overview" | "orbit">("overview");
-  const [selectedSkillId, setSelectedSkillId] = useState<string | null>(
-    skills[0]?.id ?? null,
-  );
   const [direction, setDirection] = useState(1);
 
   const changeView = (nextView: "overview" | "orbit") => {
@@ -85,13 +82,11 @@ export default function SkillsSection({ skills }: SkillsSectionProps) {
 
   const categories = [...new Set(skills.map((skill) => skill.category))];
 
-  const selectedSkill = useMemo(
-    () => skills.find((skill) => skill.id === selectedSkillId) ?? skills[0],
-    [skills, selectedSkillId],
-  );
+  const selectedSkill = skills[0];
 
-  const selectedIcon =
-    selectedSkill?.iconUrl || getTechnologyIcon(selectedSkill?.name);
+  const selectedIcon = selectedSkill
+    ? selectedSkill.iconUrl || getTechnologyIcon(selectedSkill.name)
+    : null;
 
   const orbitSkills = skills.slice(0, 12);
 
@@ -219,11 +214,11 @@ export default function SkillsSection({ skills }: SkillsSectionProps) {
                                   getTechnologyIcon(skill.name);
 
                                 return (
-                                  <div
+                                  <Link
+                                    href={`/skills/${encodeURIComponent(skill.id)}`}
                                     key={skill.id}
                                     className="group/item flex items-center gap-3 rounded-xl px-3 py-3 transition-all duration-200 hover:bg-white"
                                   >
-                                    {/* Technology icon */}
                                     <div className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] transition-colors group-hover/item:border-secondary/30 group-hover/item:bg-secondary/20">
                                       {iconUrl ? (
                                         <Image
@@ -239,7 +234,6 @@ export default function SkillsSection({ skills }: SkillsSectionProps) {
                                       )}
                                     </div>
 
-                                    {/* Technology details */}
                                     <div className="min-w-0 flex-1">
                                       <p className="text-sm font-medium transition-colors group-hover/item:text-secondary">
                                         {skill.name}
@@ -251,11 +245,10 @@ export default function SkillsSection({ skills }: SkillsSectionProps) {
                                       </p>
                                     </div>
 
-                                    {/* Index */}
                                     <span className="text-[10px] tabular-nums text-darkPrimary/30">
                                       {String(index + 1).padStart(2, "0")}
                                     </span>
-                                  </div>
+                                  </Link>
                                 );
                               })}
                             </div>
@@ -278,9 +271,8 @@ export default function SkillsSection({ skills }: SkillsSectionProps) {
                         </h3>
 
                         <p className="mb-8 max-w-sm text-sm leading-7 text-darkPrimary/70">
-                          Tap any icon to explore my technical skills, the tools
-                          I work with, and how I apply them in real-world
-                          projects.
+                          Open a skill to explore how I apply it and the
+                          problems it helps solve.
                         </p>
 
                         {selectedSkill && (
@@ -314,9 +306,16 @@ export default function SkillsSection({ skills }: SkillsSectionProps) {
                             </div>
 
                             <p className="text-sm leading-6 text-darkPrimary/70">
-                              {selectedSkill.problemSolved ||
-                                `I use ${selectedSkill.name} in developing practical software solutions.`}
+                              {selectedSkill.description ||
+                                `I use ${selectedSkill.name} to build practical software solutions.`}
                             </p>
+                            <Link
+                              href={`/skills/${encodeURIComponent(selectedSkill.id)}`}
+                              className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:underline"
+                            >
+                              View full skill details
+                              <ArrowUpRight className="size-4" />
+                            </Link>
                           </div>
                         )}
 
@@ -371,12 +370,10 @@ export default function SkillsSection({ skills }: SkillsSectionProps) {
                             const isSelected = selectedSkill?.id === skill.id;
 
                             return (
-                              <button
+                              <Link
                                 key={skill.id}
-                                type="button"
-                                onClick={() => setSelectedSkillId(skill.id)}
-                                aria-label={`Explore ${skill.name}`}
-                                aria-pressed={isSelected}
+                                href={`/skills/${encodeURIComponent(skill.id)}`}
+                                aria-label={`View ${skill.name} details`}
                                 title={skill.name}
                                 style={{
                                   left: `${x}%`,
@@ -400,7 +397,7 @@ export default function SkillsSection({ skills }: SkillsSectionProps) {
                                 ) : (
                                   <Code2 className="size-5 text-secondary" />
                                 )}
-                              </button>
+                              </Link>
                             );
                           })}
                         </div>
