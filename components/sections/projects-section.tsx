@@ -54,6 +54,17 @@ function ProjectCard({ project }: { project: PortfolioProjectSummary }) {
               {project.title}
             </Link>
           </h3>
+          {project.projectUrl && (
+            <a
+              href={project.projectUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 text-sm leading-6 text-green-500 decoration-none"
+            >
+              {project.projectUrl}
+            </a>
+          )}
+          
           <p className="mt-3 text-sm leading-6 text-darkPrimary/70">
             {truncateText(project.description)}
           </p>
