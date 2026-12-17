@@ -56,7 +56,7 @@ export function ProjectImage({ src, alt, sizes }: ProjectImageProps) {
       sizes={sizes}
       unoptimized
       onError={() => setFailedSrc(src)}
-      className="object-cover"
+      className="object-cover object-top"
     />
   );
 }
