@@ -54,16 +54,17 @@ function ProjectCard({ project }: { project: PortfolioProjectSummary }) {
               {project.title}
             </Link>
           </h3>
-          {project.projectUrl && (
+          {project.projectUrl && !project.projectUrl.replace(/\/+$/, "").endsWith("vercel.app") && (
             <a
               href={project.projectUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-3 text-sm leading-6 text-green-700 decoration-none"
             >
-              {project.projectUrl}
+              {project.projectUrl.replace(/^https?:\/\//, "").replace(/\/+$/, "")}
             </a>
           )}
+
           
           <p className="mt-3 text-sm leading-6 text-darkPrimary/70">
             {truncateText(project.description)}
