@@ -59,7 +59,7 @@ function ProjectCard({ project }: { project: PortfolioProjectSummary }) {
               href={project.projectUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 text-sm leading-6 text-green-500 decoration-none"
+              className="mt-3 text-sm leading-6 text-green-700 decoration-none"
             >
               {project.projectUrl}
             </a>
