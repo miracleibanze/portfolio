@@ -54,7 +54,7 @@ function ProjectCard({ project }: { project: PortfolioProjectSummary }) {
               {project.title}
             </Link>
           </h3>
-          {project.projectUrl && !project.projectUrl.replace(/\/+$/, "").endsWith("vercel.app") && (
+          {project.projectUrl && !project.projectUrl.replace(/\/+$/, "").endsWith("app") && (
             <a
               href={project.projectUrl}
               target="_blank"
